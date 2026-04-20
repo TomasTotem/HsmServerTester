@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package ecdh;
+
+service KeyExchange{
+    rpc KeyExchange (KeyExchangeRequest) returns (KeyExchangeResponse);
+}
+
+service PinChange{
+    rpc PinChange (PinChangeRequest) returns (PinChangeResponse);
+}
+
+message PinChangeRequest{
+    string key_id = 1;
+    string pin = 2;
+}
+
+message PinChangeResponse{
+    string offset = 1;
+}
+
+message KeyExchangeRequest{
+    string client_pk = 1;
+}
+
+message KeyExchangeResponse{
+    string server_pk = 1;
+    string key_id = 2;
+}

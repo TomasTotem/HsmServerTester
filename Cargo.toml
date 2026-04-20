@@ -1,0 +1,26 @@
+[package]
+name = "HSMServerTester"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde_json = "1.0.145"
+serde = { version = "1.0.225", features = ["derive"] }
+chrono = "0.4.42"
+tokio = { version = "1.47.1", features = ["full", "rt-multi-thread", "macros"] }
+base64 = "0.22.1"
+rand = "0.9.2"
+aes = "0.8.4"
+cbc = "0.1.2"
+elliptic-curve = "0.13.8"
+p256 = { version = "0.13", features = ["ecdh"] }
+anyhow = "1.0.100"
+reqwest = { version = "0.12", features = ["json"]}
+moka = {version = "0.12.10", features = ["sync"]}
+axum = "0.8.6"
+tonic = "*"
+prost = "0.14"
+tonic-prost = "*"
+
+[build-dependencies]
+tonic-prost-build = "*"
